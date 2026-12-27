@@ -9,7 +9,7 @@ periodic in the loop phase.
 
 ![Pixel Gradients gallery poster — five animated plates and a dark notes panel](examples/poster.png)
 
-*Static poster (`examples/poster.png`). The real thing moves: [watch the 24 s MP4](examples/preview.mp4) ·
+*Static poster (`examples/poster.png`). The real thing moves: [watch the 24 s MP4](https://alvyn16.github.io/pixel-gradients/skills/pixel-gradients/examples/watch.html) ·
 [open the full GIF](examples/preview.gif) · or open [`examples/index.html`](examples/index.html) locally.*
 
 > **Install** (Node 22.20+) — pick your agent:
@@ -43,11 +43,12 @@ pixel-gradients/
 ├── engine/pixel-gradients.js    zero-dependency UMD engine (Canvas 2D)
 ├── examples/
 │   ├── index.html               live gallery (open directly, no build step)
+│   ├── watch.html               standalone looping MP4 player for GitHub Pages
 │   ├── gallery.css              editorial “field studies” layout, responsive 3 → 2 → 1 columns
 │   ├── gallery.js               shared 30 fps clock, pause/play, URL params, capture hooks
 │   ├── examples.js              the five plates as plain config objects
 │   ├── poster.png               1440×1741 poster still (~0.8 MB)
-│   ├── preview.mp4              720×870, 24 fps, 24 s seamless loop, H.264 (~0.96 MB)
+│   ├── preview.mp4              720×870, 24 fps, 24 s seamless loop, H.264 (~0.94 MB)
 │   ├── preview.gif              720×870, 10 fps, 24 s seamless loop (~9.4 MB)
 │   └── preview-readme.gif       420×508, 8 fps, 24 s lightweight loop for the GitHub landing page (~3.0 MB)
 └── scripts/

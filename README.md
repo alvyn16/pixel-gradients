@@ -7,14 +7,14 @@
 [![54/54 checks passing](https://img.shields.io/badge/checks-54%2F54%20passing-2f6f4f?style=flat-square)](#verification)
 
 <p align="center">
-  <a href="skills/pixel-gradients/examples/preview.mp4">
+  <a href="https://alvyn16.github.io/pixel-gradients/skills/pixel-gradients/examples/watch.html">
     <img src="skills/pixel-gradients/examples/poster.png" width="820" alt="Pixel Gradients poster — five plates: Indigo Dusk, Solar Bloom, Orchard Rows, Rose Window and Low Tide, beside a dark notes panel">
   </a>
 </p>
 
 <p align="center">
   <strong>Poster</strong> ·
-  <a href="skills/pixel-gradients/examples/preview.mp4"><strong>▶ Watch the 24 s MP4</strong></a> ·
+  <a href="https://alvyn16.github.io/pixel-gradients/skills/pixel-gradients/examples/watch.html"><strong>▶ Watch the 24 s MP4</strong></a> ·
   <a href="skills/pixel-gradients/examples/preview.gif">GIF</a> ·
   <a href="https://alvyn16.github.io/pixel-gradients/">Live gallery</a>
 </p>
@@ -57,13 +57,13 @@ Open a new session in your agent, then invoke it or just ask:
 ## See it move
 
 <p align="center">
-  <a href="skills/pixel-gradients/examples/preview.mp4">
+  <a href="https://alvyn16.github.io/pixel-gradients/skills/pixel-gradients/examples/watch.html">
     <img src="skills/pixel-gradients/examples/preview-readme.gif" width="420" alt="Animated 24-second loop of the five Pixel Gradients plates">
   </a>
 </p>
 
 <p align="center">
-  <sub>24-second seamless loop · <a href="skills/pixel-gradients/examples/preview.mp4">MP4, 720×870, 24 fps (~0.96 MB)</a> · <a href="skills/pixel-gradients/examples/preview.gif">full GIF, 720×870</a> · <a href="https://alvyn16.github.io/pixel-gradients/">open the live gallery</a></sub>
+  <sub>24-second seamless loop · <a href="https://alvyn16.github.io/pixel-gradients/skills/pixel-gradients/examples/watch.html">MP4, 720×870, 24 fps (~0.94 MB)</a> · <a href="skills/pixel-gradients/examples/preview.gif">full GIF, 720×870</a> · <a href="https://alvyn16.github.io/pixel-gradients/">open the live gallery</a></sub>
 </p>
 
 ## What it does
@@ -118,6 +118,7 @@ skills/pixel-gradients/
 ├── engine/pixel-gradients.js    zero-dependency Canvas 2D engine (UMD)
 ├── examples/
 │   ├── index.html               live five-plate gallery (no build step)
+│   ├── watch.html               standalone looping MP4 player (GitHub Pages)
 │   ├── examples.js              the five plates as plain config objects
 │   ├── gallery.css / gallery.js layout, shared 30 fps clock, controls
 │   ├── poster.png               1440×1741 poster still
