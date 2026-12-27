@@ -31,7 +31,8 @@ The command uses the open-source [`skills` CLI](https://github.com/vercel-labs/s
 
 - **Only use one agent?** Keep just your flag: `-a claude-code`, `-a codex` or `-a opencode`.
 - **Prefer to choose interactively?** Run `npx skills add alvyn16/pixel-gradients` with no flags.
-- **Install for one project only?** Drop `-g`: `npx skills add alvyn16/pixel-gradients -y -a claude-code -a codex -a opencode`.
+- **Install into one project only?** `cd` into that project and drop `-g`:
+  `npx skills add alvyn16/pixel-gradients -y -a claude-code -a codex -a opencode`.
 
 Open a new session in your agent, then invoke it or just ask:
 
@@ -67,7 +68,7 @@ The skill teaches an agent the whole method: field maths, palette rules, five ma
 | 04 | **Rose Window** | `pinwheel` (16 cols) | four shard colours per cell | blush ground · blush → rose → aubergine (9 stops) | 12 s |
 | 05 | **Low Tide** | `contour` (80 res) | contour stroke weight + band | bone ground · sage → pine (6 stops), pooling tide pools | 24 s |
 
-All five plate loops (12 / 12 / 8 / 12 / 24 s) divide a 24 s master loop, so the live gallery, MP4 and GIF all wrap cleanly.
+The plate loops (12 / 12 / 8 / 12 / 24 s) all divide a 24 s master loop, so the live gallery, MP4 and GIF all wrap cleanly.
 
 ## Try a prompt
 
