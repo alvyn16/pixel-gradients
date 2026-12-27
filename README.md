@@ -63,7 +63,7 @@ Open a new session in your agent, then invoke it or just ask:
 </p>
 
 <p align="center">
-  <sub>24-second seamless loop · <a href="skills/pixel-gradients/examples/preview.mp4">MP4, 1440×1740, 24 fps</a> · <a href="skills/pixel-gradients/examples/preview.gif">full GIF, 720×870</a> · <a href="https://alvyn16.github.io/pixel-gradients/">open the live gallery</a></sub>
+  <sub>24-second seamless loop · <a href="skills/pixel-gradients/examples/preview.mp4">MP4, 1080×1304, 24 fps (~2.6 MB)</a> · <a href="skills/pixel-gradients/examples/preview.gif">full GIF, 720×870</a> · <a href="https://alvyn16.github.io/pixel-gradients/">open the live gallery</a></sub>
 </p>
 
 ## What it does
@@ -121,7 +121,7 @@ skills/pixel-gradients/
 │   ├── examples.js              the five plates as plain config objects
 │   ├── gallery.css / gallery.js layout, shared 30 fps clock, controls
 │   ├── poster.png               1440×1741 poster still
-│   ├── preview.mp4              1440×1740 · 24 fps · 24 s seamless loop
+│   ├── preview.mp4              1080×1304 · 24 fps · 24 s seamless loop
 │   ├── preview.gif              720×870 · 10 fps · 24 s loop
 │   └── preview-readme.gif       420×508 lightweight loop for this page
 └── scripts/
