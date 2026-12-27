@@ -271,4 +271,4 @@ python3 -m http.server 8080   # → http://localhost:8080/examples/index.html
 ```
 
 `CHROMIUM=/path/to/chrome` overrides browser discovery. `capture.mjs` options: `--width 1440
---video-width 1080 --crf 28 --fps 24 --gif-fps 10 --gif-width 720 --loop 24 --poster-time 2.4 --keep-frames`.
+--video-width 720 --crf 32 --fps 24 --gif-fps 10 --gif-width 720 --loop 24 --poster-time 2.4 --keep-frames`.

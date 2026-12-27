@@ -2,7 +2,7 @@
 // Render the pixel-gradients gallery to still + looping media.
 // Usage:
 //   node scripts/capture.mjs --poster examples/poster.png --video examples/preview.mp4 --gif examples/preview.gif --readme-gif examples/preview-readme.gif
-// Options: --width 1440  --video-width 1080  --crf 28  --fps 24  --gif-fps 10  --gif-width 720  --loop 24  --poster-time 2.4  --keep-frames
+// Options: --width 1440  --video-width 720  --crf 32  --fps 24  --gif-fps 10  --gif-width 720  --loop 24  --poster-time 2.4  --keep-frames
 // --readme-gif writes a lightweight 420px / 8 fps / 64-colour GIF for README embedding (from the rendered frames).
 import { spawnSync } from 'node:child_process';
 import { mkdirSync, mkdtempSync, readFileSync, rmSync, statSync, writeFileSync } from 'node:fs';
@@ -17,14 +17,14 @@ const cwd = process.env.INIT_CWD || process.cwd();
 
 const opts = {
   poster: null, video: null, gif: null, readmeGif: null,
-  width: 1440, videoWidth: 1080, crf: 28, fps: 24, gifFps: 10, gifWidth: 720, loop: 24, posterTime: 2.4, keepFrames: false
+  width: 1440, videoWidth: 720, crf: 32, fps: 24, gifFps: 10, gifWidth: 720, loop: 24, posterTime: 2.4, keepFrames: false
 };
 const flags = { '--width': 'width', '--video-width': 'videoWidth', '--crf': 'crf', '--fps': 'fps', '--gif-fps': 'gifFps', '--gif-width': 'gifWidth', '--loop': 'loop', '--poster-time': 'posterTime', '--poster': 'poster', '--video': 'video', '--gif': 'gif', '--readme-gif': 'readmeGif' };
 const argv = process.argv.slice(2);
 for (let i = 0; i < argv.length; i++) {
   const arg = argv[i];
   if (arg === '--keep-frames') { opts.keepFrames = true; continue; }
-  if (arg === '--help' || arg === '-h') { console.log('Usage: node scripts/capture.mjs [--poster out.png] [--video out.mp4] [--gif out.gif] [--readme-gif out.gif] [--width 1440] [--video-width 1080] [--crf 28] [--fps 24] [--gif-fps 10] [--gif-width 720] [--loop 24] [--poster-time 2.4] [--keep-frames]'); process.exit(0); }
+  if (arg === '--help' || arg === '-h') { console.log('Usage: node scripts/capture.mjs [--poster out.png] [--video out.mp4] [--gif out.gif] [--readme-gif out.gif] [--width 1440] [--video-width 720] [--crf 32] [--fps 24] [--gif-fps 10] [--gif-width 720] [--loop 24] [--poster-time 2.4] [--keep-frames]'); process.exit(0); }
   const key = flags[arg];
   if (!key || argv[i + 1] === undefined) { console.error(`Unknown or incomplete option: ${arg}`); process.exit(2); }
   opts[key] = ['--poster', '--video', '--gif', '--readme-gif'].includes(arg) ? resolve(cwd, argv[++i]) : Number(argv[++i]);

@@ -47,7 +47,7 @@ pixel-gradients/
 │   ├── gallery.js               shared 30 fps clock, pause/play, URL params, capture hooks
 │   ├── examples.js              the five plates as plain config objects
 │   ├── poster.png               1440×1741 poster still (~0.8 MB)
-│   ├── preview.mp4              1080×1304, 24 fps, 24 s seamless loop, H.264 (~2.6 MB)
+│   ├── preview.mp4              720×870, 24 fps, 24 s seamless loop, H.264 (~0.96 MB)
 │   ├── preview.gif              720×870, 10 fps, 24 s seamless loop (~9.4 MB)
 │   └── preview-readme.gif       420×508, 8 fps, 24 s lightweight loop for the GitHub landing page (~3.0 MB)
 └── scripts/
@@ -138,11 +138,11 @@ node scripts/capture.mjs --poster examples/poster.png --video examples/preview.m
 `capture.mjs` steps the gallery at 24 fps over a 24 s master loop (576 frames), then encodes:
 
 - **Poster** — full-page PNG at 1440 px wide, t = 2.4 s.
-- **MP4** — H.264, CRF 28, `yuv420p`, 24 fps, fast-start, 1080×1304 (lanczos-scaled from the 1440 px capture; even height for 4:2:0; ~2.6 MB so GitHub previews it inline).
+- **MP4** — H.264, CRF 32, `yuv420p`, 24 fps, fast-start, 720×870 (lanczos-scaled from the 1440 px capture; even height for 4:2:0; under 1 MB so GitHub previews it inline).
 - **GIF** — 720×870, 10 fps (240 frames), 112-colour shared palette, Bayer dithering, rectangle diff mode, infinite loop.
 - **README GIF** — 420×508, 8 fps (192 frames), 64-colour shared palette, lighter loop for embedding on the GitHub landing page.
 
-Options: `--width 1440 --video-width 1080 --crf 28 --fps 24 --gif-fps 10 --gif-width 720 --loop 24 --poster-time 2.4 --keep-frames`.
+Options: `--width 1440 --video-width 720 --crf 32 --fps 24 --gif-fps 10 --gif-width 720 --loop 24 --poster-time 2.4 --keep-frames`.
 `--readme-gif out.gif` writes the lightweight 420 px / 8 fps / 64-colour GIF from the rendered frames.
 Any single output can be captured alone by passing just that flag, e.g. `--poster out.png`.
 
