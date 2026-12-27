@@ -2,7 +2,7 @@
 
 **Flat-colour, field-driven generative gradients — an AI agent skill for Claude Code, Codex and OpenCode.**
 
-[![Works with Claude Code, Codex & OpenCode](https://img.shields.io/badge/works%20with-Claude%20Code%20%7C%20Codex%20%7C%20OpenCode-18181b?style=flat-square)](#install-in-one-command)
+[![Works with Claude Code, Codex & OpenCode](https://img.shields.io/badge/works%20with-Claude%20Code%20%7C%20Codex%20%7C%20OpenCode-18181b?style=flat-square)](#install)
 [![Zero runtime dependencies](https://img.shields.io/badge/runtime-zero%20dependencies-2f6f4f?style=flat-square)](#inside-the-skill)
 [![54/54 checks passing](https://img.shields.io/badge/checks-54%2F54%20passing-2f6f4f?style=flat-square)](#verification)
 
@@ -19,20 +19,32 @@
   <a href="https://alvyn16.github.io/pixel-gradients/">Live gallery</a>
 </p>
 
-## Install in one command
+## Install
 
-Paste this into your terminal. It installs the skill once and wires it into **Claude Code**, **Codex** and **OpenCode** — no clone, no config files, no build step.
+Pick your agent and run its command (Node 22.20+). Each command installs the skill for that agent only — no clone, no config files, no build step.
+
+### Claude Code
 
 ```bash
-npx skills add alvyn16/pixel-gradients -g -y -a claude-code -a codex -a opencode
+npx skills add alvyn16/pixel-gradients -g -y -a claude-code
 ```
 
-The command uses the open-source [`skills` CLI](https://github.com/vercel-labs/skills) (Node 22.20+). It installs the skill to `~/.agents/skills/pixel-gradients` and links it into `~/.claude/skills/pixel-gradients` for Claude Code; Codex and OpenCode read `~/.agents/skills/` directly.
+### Codex
 
-- **Only use one agent?** Keep just your flag: `-a claude-code`, `-a codex` or `-a opencode`.
+```bash
+npx skills add alvyn16/pixel-gradients -g -y -a codex
+```
+
+### OpenCode
+
+```bash
+npx skills add alvyn16/pixel-gradients -g -y -a opencode
+```
+
+The commands use the open-source [`skills` CLI](https://github.com/vercel-labs/skills). Claude Code installs to `~/.claude/skills/pixel-gradients`; Codex and OpenCode install to `~/.agents/skills/pixel-gradients`.
+
 - **Prefer to choose interactively?** Run `npx skills add alvyn16/pixel-gradients` with no flags.
-- **Install into one project only?** `cd` into that project and drop `-g`:
-  `npx skills add alvyn16/pixel-gradients -y -a claude-code -a codex -a opencode`.
+- **Install into one project only?** `cd` into that project and drop `-g` from your agent's command.
 
 Open a new session in your agent, then invoke it or just ask:
 

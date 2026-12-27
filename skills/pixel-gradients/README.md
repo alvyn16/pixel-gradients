@@ -12,9 +12,12 @@ periodic in the loop phase.
 *Static poster (`examples/poster.png`). The real thing moves: [watch the 24 s MP4](examples/preview.mp4) ·
 [open the full GIF](examples/preview.gif) · or open [`examples/index.html`](examples/index.html) locally.*
 
-> **Install in one command** (Claude Code, Codex and OpenCode — Node 22.20+):
-> `npx skills add alvyn16/pixel-gradients -g -y -a claude-code -a codex -a opencode`
-> See the [main README](https://github.com/alvyn16/pixel-gradients#install-in-one-command) for every install path and usage prompts.
+> **Install** (Node 22.20+) — pick your agent:
+> - Claude Code: `npx skills add alvyn16/pixel-gradients -g -y -a claude-code`
+> - Codex: `npx skills add alvyn16/pixel-gradients -g -y -a codex`
+> - OpenCode: `npx skills add alvyn16/pixel-gradients -g -y -a opencode`
+>
+> See the [main README](https://github.com/alvyn16/pixel-gradients#install) for every install path and usage prompts.
 
 ## The five examples
 
