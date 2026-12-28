@@ -1,6 +1,6 @@
 ---
 name: pixel-gradients
-description: Create flat-colour, field-driven generative "pixel gradients" as code — tile mosaics, halftone dots, capsule bars, pinwheel shards and contour lines — plus seamless looping Canvas 2D animations and a gallery of examples. Use when asked for pixel gradients, pixel-art gradients, quantised/banded gradients, ordered or halftone-dot gradients, tiled mosaic or contour-line artwork, or procedural looping gradient backgrounds with no dependencies.
+description: Create flat-colour, field-driven generative "pixel gradients" as code — tile mosaics, halftone dots, capsule bars, pinwheel shards and contour lines — plus seamless looping Canvas 2D animations and a gallery of examples. Use when asked for pixel gradients, pixel-art gradients, quantised/banded gradients, ordered or halftone-dot gradients, tiled mosaic or contour-line artwork, or procedural looping gradient backgrounds with no dependencies. Not for smooth CSS or SVG gradients.
 metadata:
   version: "1.1.0"
   display_name: Pixel Gradients
