@@ -16,7 +16,7 @@
   <strong>Poster</strong> ·
   <a href="https://alvyn16.github.io/pixel-gradients/skills/pixel-gradients/examples/watch.html"><strong>▶ Watch the 24 s MP4</strong></a> ·
   <a href="skills/pixel-gradients/examples/preview.gif">GIF</a> ·
-  <a href="https://alvyn16.github.io/pixel-gradients/">Live gallery</a>
+  <a href="https://alvyn16.github.io/pixel-gradients/">Live site</a>
 </p>
 
 ## Install
@@ -63,8 +63,10 @@ Open a new session in your agent, then invoke it or just ask:
 </p>
 
 <p align="center">
-  <sub>24-second seamless loop · <a href="https://alvyn16.github.io/pixel-gradients/skills/pixel-gradients/examples/watch.html">MP4, 720×870, 24 fps (~0.94 MB)</a> · <a href="skills/pixel-gradients/examples/preview.gif">full GIF, 720×870</a> · <a href="https://alvyn16.github.io/pixel-gradients/">open the live gallery</a></sub>
+  <sub>24-second seamless loop · <a href="https://alvyn16.github.io/pixel-gradients/skills/pixel-gradients/examples/watch.html">MP4, 720×870, 24 fps (~0.94 MB)</a> · <a href="skills/pixel-gradients/examples/preview.gif">full GIF, 720×870</a> · <a href="https://alvyn16.github.io/pixel-gradients/skills/pixel-gradients/examples/index.html">open the live gallery</a></sub>
 </p>
+
+<p align="center"><sub>The <a href="https://alvyn16.github.io/pixel-gradients/">landing page</a> opens with a full-bleed looping pixel-gradient hero background.</sub></p>
 
 ## What it does
 

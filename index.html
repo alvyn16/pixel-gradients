@@ -3,12 +3,309 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Pixel Gradients — live gallery</title>
-  <meta http-equiv="refresh" content="0; url=skills/pixel-gradients/examples/">
-  <link rel="canonical" href="skills/pixel-gradients/examples/">
-  <script>location.replace('skills/pixel-gradients/examples/');</script>
+  <meta name="color-scheme" content="dark">
+  <title>Pixel Gradients — A gradient that never blends</title>
+  <style>
+    :root {
+      --ink: #0d1715;
+      --cream: #f4efe3;
+      --cream-soft: rgba(244, 239, 227, 0.72);
+      --line: rgba(244, 239, 227, 0.22);
+      --gold: #f4c56a;
+      --coral: #ff8a57;
+      --sans: "Adwaita Sans", "Helvetica Neue", "Liberation Sans", Arial, sans-serif;
+      --serif: "Iowan Old Style", "Palatino Linotype", "Book Antiqua", "Liberation Serif", Georgia, serif;
+      --mono: "JetBrains Mono", "iA Writer Mono S", "Liberation Mono", ui-monospace, monospace;
+      --pad: clamp(20px, 3.2vw, 48px);
+    }
+    * { box-sizing: border-box; }
+    html, body { margin: 0; background: var(--ink); }
+    body {
+      color: var(--cream);
+      font-family: var(--sans);
+      -webkit-font-smoothing: antialiased;
+      text-rendering: optimizeLegibility;
+    }
+    a { color: inherit; text-decoration: none; }
+    :focus-visible { outline: 2px solid var(--gold); outline-offset: 4px; }
+    .hero {
+      position: relative;
+      min-height: 100svh;
+      overflow: hidden;
+      isolation: isolate;
+      display: flex;
+      flex-direction: column;
+    }
+    #hero-bg {
+      position: absolute;
+      inset: 0;
+      z-index: -2;
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+    .scrim {
+      position: absolute;
+      inset: 0;
+      z-index: -1;
+      background: var(--ink);
+      opacity: 0;
+      pointer-events: none;
+    }
+    .nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+      padding: 22px var(--pad);
+      border-bottom: 1px solid var(--line);
+    }
+    .brand {
+      font-family: var(--mono);
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.13em;
+      line-height: 1;
+      text-transform: uppercase;
+    }
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: clamp(14px, 2.2vw, 28px);
+      padding: 10px 17px;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      background: var(--ink);
+      font-family: var(--mono);
+      font-size: 10px;
+      letter-spacing: 0.1em;
+      line-height: 1;
+      text-transform: uppercase;
+      color: var(--cream-soft);
+    }
+    .nav-links a { transition: color 0.2s ease; }
+    .nav-links a:hover { color: var(--gold); }
+    .content {
+      flex: 1;
+      width: 100%;
+      max-width: 1560px;
+      margin: 0 auto;
+      padding: clamp(48px, 9vh, 110px) var(--pad);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+    .copy {
+      max-width: min(700px, 54vw);
+    }
+    .eyebrow {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin: 0 0 26px;
+      font-family: var(--mono);
+      font-size: 10.5px;
+      font-weight: 500;
+      letter-spacing: 0.13em;
+      line-height: 1;
+      text-transform: uppercase;
+      color: var(--gold);
+    }
+    .eyebrow::before {
+      content: "";
+      width: 28px;
+      height: 1px;
+      background: currentColor;
+    }
+    h1 {
+      margin: 0;
+      max-width: 11ch;
+      font-size: clamp(3.5rem, 8.2vw, 8.7rem);
+      font-weight: 600;
+      letter-spacing: -0.055em;
+      line-height: 0.88;
+      text-wrap: balance;
+    }
+    h1 em {
+      display: block;
+      font-family: var(--serif);
+      font-weight: 400;
+      letter-spacing: -0.035em;
+      color: var(--gold);
+    }
+    .lede {
+      max-width: 46ch;
+      margin: 30px 0 0;
+      font-size: clamp(1rem, 1.35vw, 1.22rem);
+      line-height: 1.55;
+      color: var(--cream-soft);
+      text-wrap: pretty;
+    }
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 34px;
+    }
+    .button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      min-height: 46px;
+      padding: 0 20px;
+      border: 1px solid rgba(244, 239, 227, 0.5);
+      border-radius: 999px;
+      font-family: var(--mono);
+      font-size: 10.5px;
+      font-weight: 500;
+      letter-spacing: 0.09em;
+      text-transform: uppercase;
+      transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+    }
+    .button.primary {
+      background: var(--cream);
+      border-color: var(--cream);
+      color: #101916;
+    }
+    .button.primary:hover { background: var(--gold); border-color: var(--gold); }
+    .button.ghost:hover { border-color: var(--cream); background: rgba(244, 239, 227, 0.08); }
+    .foot {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 14px 28px;
+      padding: 17px var(--pad) 18px;
+      border-top: 1px solid var(--line);
+      background: var(--ink);
+    }
+    .foot-note {
+      font-family: var(--mono);
+      font-size: 10px;
+      letter-spacing: 0.1em;
+      line-height: 1.5;
+      text-transform: uppercase;
+      color: rgba(244, 239, 227, 0.58);
+    }
+    .motion-toggle {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 0;
+      border: 0;
+      background: none;
+      color: var(--cream);
+      font: inherit;
+      font-family: var(--mono);
+      font-size: 10px;
+      letter-spacing: 0.1em;
+      line-height: 1;
+      text-transform: uppercase;
+      cursor: pointer;
+    }
+    .motion-toggle:hover { color: var(--gold); }
+    .motion-toggle::before {
+      content: "";
+      width: 9px;
+      height: 9px;
+      border: 1px solid currentColor;
+      background: currentColor;
+    }
+    .motion-toggle[data-state="paused"]::before { background: transparent; }
+    @media (max-width: 820px) {
+      .nav { padding: 16px var(--pad); }
+      .nav-links { padding: 9px 14px; }
+      .nav-links a:not(.nav-gallery) { display: none; }
+      .scrim { opacity: 0.72; }
+      .content { padding-top: clamp(54px, 10vh, 96px); padding-bottom: clamp(42px, 7vh, 72px); }
+      .copy { max-width: 100%; }
+      h1 { max-width: 10ch; font-size: clamp(3.2rem, 15vw, 5.4rem); }
+      .lede { max-width: 34ch; }
+    }
+    @media (max-width: 480px) {
+      .nav-links { gap: 14px; }
+      .actions { flex-direction: column; align-items: stretch; }
+      .button { width: 100%; }
+    }
+  </style>
 </head>
 <body>
-  <p><a href="skills/pixel-gradients/examples/">Open the Pixel Gradients live gallery</a></p>
+  <main class="hero">
+    <canvas id="hero-bg" aria-hidden="true"></canvas>
+    <div class="scrim" aria-hidden="true"></div>
+    <header class="nav">
+      <a class="brand" href="skills/pixel-gradients/examples/index.html">Pixel Gradients</a>
+      <nav class="nav-links" aria-label="Primary">
+        <a class="nav-gallery" href="skills/pixel-gradients/examples/index.html">Live gallery</a>
+        <a href="https://github.com/alvyn16/pixel-gradients#install">Install</a>
+        <a href="https://github.com/alvyn16/pixel-gradients">GitHub ↗</a>
+      </nav>
+    </header>
+
+    <div class="content">
+      <section class="copy" aria-labelledby="hero-title">
+        <p class="eyebrow">Field-driven backgrounds · Canvas 2D</p>
+        <h1 id="hero-title">A gradient that <em>never blends.</em></h1>
+        <p class="lede">Flat colour cells driven by one moving scalar field — a tiny, dependency-free engine for looping, seamless backdrops that stay sharp at any size.</p>
+        <div class="actions">
+          <a class="button primary" href="skills/pixel-gradients/examples/index.html">Explore the five forms</a>
+          <a class="button ghost" href="skills/pixel-gradients/examples/watch.html">Watch the 24 s loop</a>
+        </div>
+      </section>
+    </div>
+
+    <footer class="foot">
+      <button class="motion-toggle" id="motion-toggle" type="button" data-state="playing">
+        <span class="toggle-label">Pause motion</span>
+      </button>
+      <span class="foot-note">24 s seamless loop · zero dependencies · respects reduced motion</span>
+    </footer>
+  </main>
+
+  <script src="skills/pixel-gradients/engine/pixel-gradients.js"></script>
+  <script>
+    (() => {
+      const canvas = document.getElementById('hero-bg');
+      const hero = PixelGradients.mount(canvas, {
+        form: 'halftone',
+        cols: 38,
+        seed: 41,
+        loop: 24,
+        startAt: 0.12,
+        maxDpr: 1.5,
+        ariaLabel: '',
+        background: '#0d1715',
+        ramp: ['#14302b', '#1c4a40', '#2e6f5e', '#4f987c', '#8fbd8a', '#d2cf87', '#f2b45e', '#ea7a3c', '#d84b2a'],
+        field: {
+          bias: 0.44, contrast: 1.0, warp: 0.055, grain: 0.026,
+          blobs: [
+            { x: 0.74, y: 0.54, rx: 0.33, ry: 0.46, amp: 1.12, orbit: 0.035, phase: 0.5, pulse: 0.06, falloff: 1.6 },
+            { x: 0.20, y: 0.42, rx: 0.37, ry: 0.66, amp: -0.92, orbit: 0.03, phase: 1.8, pulse: 0.05, falloff: 1.7 },
+            { x: 0.91, y: 0.14, rx: 0.25, ry: 0.28, amp: 0.38, orbit: 0.03, phase: 2.6, pulse: 0.05 },
+            { x: 0.42, y: 0.93, rx: 0.30, ry: 0.24, amp: -0.35, orbit: 0.025, phase: 0.2 }
+          ],
+          waves: [
+            { amp: 0.06, kx: 1.4, ky: 0.7, phase: 0.4, speed: 1 },
+            { amp: 0.05, kx: -0.9, ky: 1.6, phase: 1.7, speed: -1 },
+            { amp: 0.03, kx: 2.2, ky: 0.4, phase: 2.4, speed: 0 }
+          ]
+        },
+        params: { minRadius: 0.015, maxRadius: 0.742, radiusCurve: 0.95, jitter: 0.006, glints: true, glintAlpha: 0.55, glintSize: 0.11 }
+      });
+
+      window.hero = hero;
+
+      const toggle = document.getElementById('motion-toggle');
+      const label = toggle.querySelector('.toggle-label');
+      const sync = () => {
+        const playing = hero.isPlaying();
+        toggle.dataset.state = playing ? 'playing' : 'paused';
+        label.textContent = playing ? 'Pause motion' : 'Play motion';
+      };
+      toggle.addEventListener('click', () => { hero.toggle(); sync(); });
+      sync();
+    })();
+  </script>
 </body>
 </html>
