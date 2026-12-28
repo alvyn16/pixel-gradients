@@ -285,7 +285,7 @@ Target budget: under ~16 ms per plate per frame at DPR 1.5 on an integrated GPU.
 4. Preview six phases (`inst.setProgress(0 … 5/6)`) at DPR 1 and 2. Look for: a legible light-to-dark
    journey, no dead region > ~80%, crisp facets, no marks merging into mud at the dense end.
 5. Verify motion: half-loop frame must differ substantially; seam frames must match within redraw noise.
-6. Run `node scripts/verify.mjs` and regenerate previews with `node scripts/capture.mjs --poster examples/poster.png --video examples/preview.mp4 --gif examples/preview.gif`.
+6. Run `node scripts/verify.mjs` and regenerate previews with `node scripts/capture.mjs --poster ../../assets/poster.png --video ../../assets/preview.mp4 --gif ../../assets/preview.gif`.
    (Verify asserts exactly five plates/forms; update those counts if you add plates.)
 7. Open `examples/index.html` at 1440, 900 and 390 px widths — no overflow, notes share a row at tablet.
 
@@ -317,7 +317,7 @@ Target budget: under ~16 ms per plate per frame at DPR 1.5 on an integrated GPU.
 ```bash
 # from skills/pixel-gradients (needs Node 22+ and Chromium/Chrome; ffmpeg for media)
 node scripts/verify.mjs
-node scripts/capture.mjs --poster examples/poster.png --video examples/preview.mp4 --gif examples/preview.gif
+node scripts/capture.mjs --poster ../../assets/poster.png --video ../../assets/preview.mp4 --gif ../../assets/preview.gif
 # open examples/index.html in a browser, or serve statically:
 python3 -m http.server 8080   # → http://localhost:8080/examples/index.html
 ```

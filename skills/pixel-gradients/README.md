@@ -7,10 +7,10 @@ waves, static grain) sampled on a fixed grid, then written as flat palette bands
 contour lines. Nothing blends; everything moves. Every plate loops seamlessly because every motion term is
 periodic in the loop phase.
 
-![Pixel Gradients gallery poster — five animated plates and a dark notes panel](examples/poster.png)
+![Pixel Gradients gallery poster — five animated plates and a dark notes panel](../../assets/poster.png)
 
-*Static poster (`examples/poster.png`). The real thing moves: [watch the 24 s MP4](https://alvyn16.github.io/pixel-gradients/skills/pixel-gradients/examples/watch.html) ·
-[open the full GIF](examples/preview.gif) · or open [`examples/index.html`](examples/index.html) locally.*
+*Static poster (`../../assets/poster.png`). The real thing moves: [watch the 24 s MP4](https://alvyn16.github.io/pixel-gradients/skills/pixel-gradients/examples/watch.html) ·
+[open the full GIF](../../assets/preview.gif) · or open [`examples/index.html`](examples/index.html) locally.*
 
 > **Install** (Node 22.20+) — pick your agent:
 > - Claude Code: `npx skills add alvyn16/pixel-gradients -g -y -a claude-code`
@@ -116,7 +116,7 @@ also needs `ffmpeg`.
 ```bash
 # from skills/pixel-gradients
 node scripts/verify.mjs
-node scripts/capture.mjs --poster examples/poster.png --video examples/preview.mp4 --gif examples/preview.gif --readme-gif examples/preview-readme.gif
+node scripts/capture.mjs --poster ../../assets/poster.png --video ../../assets/preview.mp4 --gif ../../assets/preview.gif --readme-gif ../../assets/preview-readme.gif
 ```
 
 `verify.mjs` opens the real gallery in headless Chromium and checks, with no test framework:

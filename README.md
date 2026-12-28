@@ -8,14 +8,14 @@
 
 <p align="center">
   <a href="https://alvyn16.github.io/pixel-gradients/skills/pixel-gradients/examples/watch.html">
-    <img src="skills/pixel-gradients/examples/poster.png" width="820" alt="Pixel Gradients poster — five plates: Indigo Dusk, Solar Bloom, Orchard Rows, Rose Window and Low Tide, beside a dark notes panel">
+    <img src="assets/poster.png" width="820" alt="Pixel Gradients poster — five plates: Indigo Dusk, Solar Bloom, Orchard Rows, Rose Window and Low Tide, beside a dark notes panel">
   </a>
 </p>
 
 <p align="center">
   <strong>Poster</strong> ·
   <a href="https://alvyn16.github.io/pixel-gradients/skills/pixel-gradients/examples/watch.html"><strong>▶ Watch the 24 s MP4</strong></a> ·
-  <a href="skills/pixel-gradients/examples/preview.gif">GIF</a> ·
+  <a href="assets/preview.gif">GIF</a> ·
   <a href="https://alvyn16.github.io/pixel-gradients/">Live site</a>
 </p>
 
@@ -58,12 +58,12 @@ Open a new session in your agent, then invoke it or just ask:
 
 <p align="center">
   <a href="https://alvyn16.github.io/pixel-gradients/skills/pixel-gradients/examples/watch.html">
-    <img src="skills/pixel-gradients/examples/preview-readme.gif" width="420" alt="Animated 24-second loop of the five Pixel Gradients plates">
+    <img src="assets/preview-readme.gif" width="420" alt="Animated 24-second loop of the five Pixel Gradients plates">
   </a>
 </p>
 
 <p align="center">
-  <sub>24-second seamless loop · <a href="https://alvyn16.github.io/pixel-gradients/skills/pixel-gradients/examples/watch.html">MP4, 720×870, 24 fps (~0.94 MB)</a> · <a href="skills/pixel-gradients/examples/preview.gif">full GIF, 720×870</a> · <a href="https://alvyn16.github.io/pixel-gradients/skills/pixel-gradients/examples/index.html">open the live gallery</a></sub>
+  <sub>24-second seamless loop · <a href="https://alvyn16.github.io/pixel-gradients/skills/pixel-gradients/examples/watch.html">MP4, 720×870, 24 fps (~0.94 MB)</a> · <a href="assets/preview.gif">full GIF, 720×870</a> · <a href="https://alvyn16.github.io/pixel-gradients/skills/pixel-gradients/examples/index.html">open the live gallery</a></sub>
 </p>
 
 <p align="center"><sub>The <a href="https://alvyn16.github.io/pixel-gradients/">landing page</a> opens with a full-bleed looping pixel-gradient hero background.</sub></p>
@@ -148,10 +148,10 @@ node skills/pixel-gradients/scripts/verify.mjs
 
 # Regenerate the poster and looping previews (needs ffmpeg)
 node skills/pixel-gradients/scripts/capture.mjs \
-  --poster skills/pixel-gradients/examples/poster.png \
+  --poster assets/poster.png \
   --video skills/pixel-gradients/examples/preview.mp4 \
-  --gif skills/pixel-gradients/examples/preview.gif \
-  --readme-gif skills/pixel-gradients/examples/preview-readme.gif
+  --gif assets/preview.gif \
+  --readme-gif assets/preview-readme.gif
 ```
 
 ---
