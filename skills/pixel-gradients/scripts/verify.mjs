@@ -260,6 +260,42 @@ try {
   check('engine allows explicit override (respectReducedMotion:false)', engineRm.forcedAutoplay === true);
   check('engine validates form ids and exposes create alias', engineRm.alias && engineRm.badFormThrows && engineRm.forms === 'tiles,halftone,bars,pinwheel,contour', engineRm.forms);
   await browser.setReducedMotion(false);
+
+  /* Backing-store sizing under DPR 2: unstyled canvases must not feed ResizeObserver forever,
+     and borders/padding/transforms must not inflate the canvas bitmap. */
+  {
+    const hidpi = await launch({ width: 900, height: 700, dpr: 2 });
+    try {
+      await hidpi.goto('data:text/html,<!doctype html><body style="margin:0"></body>');
+      await hidpi.evaluate(engineSrc + '\n;true');
+      const sizing = await hidpi.evaluate(`(async () => {
+        const wait = (ms) => new Promise((r) => setTimeout(r, ms));
+        const make = (css) => { const c = document.createElement('canvas'); if (css) c.style.cssText = css; document.body.appendChild(c); return c; };
+        const measure = (c) => { const r = c.getBoundingClientRect(); return { bw: c.width, bh: c.height, w: +r.width.toFixed(1), h: +r.height.toFixed(1) }; };
+        const c0 = make('');
+        const a0 = PixelGradients.mount(c0, { form: 'tiles' });
+        await wait(300);
+        const unstable = measure(c0);
+        a0.destroy(); c0.remove();
+        const c1 = make('width:300px;height:150px;border:10px solid;padding:20px;box-sizing:border-box');
+        const a1 = PixelGradients.mount(c1, { form: 'tiles' });
+        await wait(80); const bordered = measure(c1); a1.destroy(); c1.remove();
+        const c2 = make('width:300px;height:150px;border:10px solid;padding:20px');
+        const a2 = PixelGradients.mount(c2, { form: 'tiles' });
+        await wait(80); const padded = measure(c2); a2.destroy(); c2.remove();
+        const c3 = make('width:300px;height:150px;transform:scale(.5);transform-origin:0 0');
+        const a3 = PixelGradients.mount(c3, { form: 'tiles' });
+        await wait(80); const transformed = measure(c3); a3.destroy(); c3.remove();
+        return { unstable, bordered, padded, transformed };
+      })()`);
+      check('unstyled canvas stops growing at DPR 2', sizing.unstable.bw === 600 && sizing.unstable.bh === 300 && Math.abs(sizing.unstable.w - 300) < 1 && Math.abs(sizing.unstable.h - 150) < 1, `backing ${sizing.unstable.bw}×${sizing.unstable.bh}, box ${sizing.unstable.w}×${sizing.unstable.h}`);
+      check('canvas sizing uses content box under borders, padding and transforms at DPR 2', sizing.bordered.bw === 480 && sizing.bordered.bh === 180 && Math.abs(sizing.bordered.w - 300) < 1 && sizing.padded.bw === 600 && sizing.padded.bh === 300 && Math.abs(sizing.padded.w - 360) < 1 && sizing.transformed.bw === 600 && sizing.transformed.bh === 300 && Math.abs(sizing.transformed.w - 150) < 1, JSON.stringify(sizing));
+      check('hi-DPI sizing checks produced no console errors', hidpi.consoleErrors.length === 0, hidpi.consoleErrors.slice(0, 3).join(' | '));
+    } finally {
+      await hidpi.close();
+    }
+  }
+
   check('no console errors across the whole run', browser.consoleErrors.length === 0, browser.consoleErrors.slice(0, 4).join(' | '));
 } catch (err) {
   fatal = err;

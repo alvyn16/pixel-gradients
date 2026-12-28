@@ -38,6 +38,26 @@
     return t * t * (3 - 2 * t);
   }
   function num(v, fallback) { return typeof v === 'number' && isFinite(v) ? v : fallback; }
+  function px(v) { var n = parseFloat(v); return isFinite(n) ? n : 0; }
+
+  /* Layout content box in CSS px: ignores transforms and excludes border/padding. */
+  function measureContentBox(canvas) {
+    if (typeof getComputedStyle === 'function') {
+      var cs = getComputedStyle(canvas);
+      if (cs && cs.display === 'none') return null;
+      var w = parseFloat(cs.width), h = parseFloat(cs.height);
+      if (isFinite(w) && isFinite(h) && w > 0 && h > 0) {
+        if (cs.boxSizing === 'border-box') {
+          w -= px(cs.paddingLeft) + px(cs.paddingRight) + px(cs.borderLeftWidth) + px(cs.borderRightWidth);
+          h -= px(cs.paddingTop) + px(cs.paddingBottom) + px(cs.borderTopWidth) + px(cs.borderBottomWidth);
+        }
+        if (w > 0 && h > 0) return { w: w, h: h };
+      }
+    }
+    var rect = canvas.getBoundingClientRect();
+    if (rect.width > 0 && rect.height > 0) return { w: rect.width, h: rect.height };
+    return null;
+  }
 
   /* Deterministic 2D hash in [0, 1). Used for static per-cell grain, never per frame. */
   function hash2(x, y, seed) {
@@ -621,11 +641,18 @@
 
   PixelGradient.prototype._resize = function () {
     var canvas = this.canvas;
-    var w = 0, h = 0;
+    var w = 0, h = 0, box = null;
     try {
-      var rect = canvas.getBoundingClientRect();
-      w = rect.width; h = rect.height;
+      box = measureContentBox(canvas);
     } catch (err) { /* detached canvas */ }
+    /* Hidden canvases have no layout box yet; ResizeObserver will call us when shown. */
+    if (box === null && typeof getComputedStyle === 'function') {
+      try {
+        var cs = getComputedStyle(canvas);
+        if (cs && cs.display === 'none') return;
+      } catch (err) { /* detached canvas */ }
+    }
+    if (box) { w = box.w; h = box.h; }
     if (!w) w = this.cssW || 480;
     if (!h) h = this.cssH || w;
 
@@ -637,8 +664,22 @@
     this.cssH = h;
     this.dpr = dpr;
 
+    var oldBw = canvas.width, oldBh = canvas.height;
     if (canvas.width !== bw) canvas.width = bw;
     if (canvas.height !== bh) canvas.height = bh;
+
+    /* A canvas with no CSS size takes its layout size from the width/height attributes.
+       Updating the backing store would then resize the box and re-trigger ResizeObserver
+       forever (each pass doubling at DPR 2). Pin the CSS size when the layout changes. */
+    if (canvas.width !== oldBw || canvas.height !== oldBh) {
+      try {
+        var after = measureContentBox(canvas);
+        if (after && (Math.abs(after.w - w) > 0.5 || Math.abs(after.h - h) > 0.5)) {
+          canvas.style.width = w + 'px';
+          canvas.style.height = h + 'px';
+        }
+      } catch (err) { /* detached canvas */ }
+    }
 
     if (this.config.form === 'contour') {
       this.gridCols = Math.max(8, Math.round(this.config.res));
