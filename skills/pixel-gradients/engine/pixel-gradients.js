@@ -92,8 +92,24 @@
    *   grain  — static value noise that breaks up band edges
    * Every time-dependent term uses theta = 2π·phase, so phase 0 and 1 match exactly.
    */
+  function warnField(fc) {
+    if (typeof console === 'undefined' || !console.warn) return;
+    var blobs = Array.isArray(fc.blobs) ? fc.blobs : [];
+    var waves = Array.isArray(fc.waves) ? fc.waves : [];
+    if (!blobs.length && !waves.length) {
+      console.warn('PixelGradients: field has no blobs or waves; the plate will render as a flat fill.');
+    }
+    for (var i = 0; i < waves.length; i++) {
+      var speed = waves[i] && waves[i].speed;
+      if (typeof speed === 'number' && isFinite(speed) && Math.abs(speed - Math.round(speed)) > 1e-9) {
+        console.warn('PixelGradients: field.waves[' + i + '].speed must be an integer (got ' + speed + '); a fractional speed breaks the loop seam.');
+      }
+    }
+  }
+
   function makeField(fieldConfig, seed) {
     var fc = fieldConfig || {};
+    warnField(fc);
     var blobs = Array.isArray(fc.blobs) ? fc.blobs : [];
     var waves = Array.isArray(fc.waves) ? fc.waves : [];
     var warp = num(fc.warp, 0.06);

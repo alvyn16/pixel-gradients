@@ -259,6 +259,26 @@ try {
   check('engine honours reduced-motion by default', engineRm.defaultAutoplay === false);
   check('engine allows explicit override (respectReducedMotion:false)', engineRm.forcedAutoplay === true);
   check('engine validates form ids and exposes create alias', engineRm.alias && engineRm.badFormThrows && engineRm.forms === 'tiles,halftone,bars,pinwheel,contour', engineRm.forms);
+
+  const engineWarn = await browser.evaluate(`(() => {
+    const PG = window.PixelGradients;
+    const warnings = [];
+    const origWarn = console.warn;
+    console.warn = function (...args) { warnings.push(args.map(String).join(' ')); };
+    const mk = () => { const c = document.createElement('canvas'); c.style.cssText = 'position:fixed;left:-2000px;top:0;width:200px;height:200px'; document.body.appendChild(c); return c; };
+    try {
+      const c1 = mk(); const a = PG.mount(c1, { form: 'tiles' }); a.destroy(); c1.remove();
+      const empty = warnings.slice();
+      warnings.length = 0;
+      const c2 = mk(); const b = PG.mount(c2, { form: 'tiles', field: { waves: [{ amp: 0.2, kx: 1, ky: 0, speed: 0.5 }] } }); b.destroy(); c2.remove();
+      const fractional = warnings.slice();
+      warnings.length = 0;
+      const c3 = mk(); const d = PG.mount(c3, { form: 'tiles', field: { blobs: [{ amp: 1, x: 0.5, y: 0.5 }], waves: [{ amp: 0.1, kx: 1, ky: 0, speed: 1 }] } }); d.destroy(); c3.remove();
+      const clean = warnings.slice();
+      return { empty, fractional, clean };
+    } finally { console.warn = origWarn; }
+  })()`);
+  check('engine warns on empty fields and non-integer wave speeds', engineWarn.empty.some((w) => /no blobs or waves/.test(w)) && engineWarn.fractional.some((w) => /speed must be an integer/.test(w)) && engineWarn.clean.length === 0, `empty=${engineWarn.empty.length} fractional=${engineWarn.fractional.length} clean=${engineWarn.clean.length}`);
   await browser.setReducedMotion(false);
 
   /* Backing-store sizing under DPR 2: unstyled canvases must not feed ResizeObserver forever,
