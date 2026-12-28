@@ -1,5 +1,5 @@
 /*!
- * pixel-gradients.js — v1.0.0
+ * pixel-gradients.js — v1.1.0
  * Five field-driven, seamlessly looping pixel-gradient renderers.
  * Zero dependencies. UMD: window.PixelGradients or module.exports.
  *
@@ -13,15 +13,15 @@
   'use strict';
 
   var TAU = Math.PI * 2;
-  var VERSION = '1.0.0';
+  var VERSION = '1.1.0';
 
   var FORM_IDS = ['tiles', 'halftone', 'bars', 'pinwheel', 'contour'];
   var FORM_DEFAULTS = {
     tiles: { cols: 30 },
     halftone: { cols: 30 },
     bars: { cols: 26 },
-    pinwheel: { cols: 18 },
-    contour: { res: 100 }
+    pinwheel: { cols: 16 },
+    contour: { res: 80 }
   };
 
   var DEFAULT_RAMP = ['#f6e8d5', '#e8b796', '#c9856d', '#7f5b6c', '#2b1e35'];
@@ -316,9 +316,9 @@
     var cutoff = num(p.cutoff, 0.09);
     var curve = num(p.curve, 0.9);
     var minW = num(p.minWidth, 0.1);
-    var maxW = num(p.maxWidth, 0.88);
+    var maxW = num(p.maxWidth, 0.9);
     var minH = num(p.minHeight, 0.2);
-    var maxH = num(p.maxHeight, 0.64);
+    var maxH = num(p.maxHeight, 0.5);
     var stagger = num(p.stagger, 0.5);
     var jitter = num(p.jitter, 0.015);
     var field = inst.field, seed = cfg.seed;
@@ -426,7 +426,7 @@
     var nx = cols + 1;
     var cw = w / cols, ch = h / rows;
     var field = inst.field;
-    var L = Math.max(2, Math.round(num(p.levels, 24)));
+    var L = Math.max(2, Math.round(num(p.levels, 44)));
     var power = Math.max(0.2, num(p.power, 1.45));
     var minWidth = num(p.minWidth, 1.1);
     var maxWidth = num(p.maxWidth, 7.2);

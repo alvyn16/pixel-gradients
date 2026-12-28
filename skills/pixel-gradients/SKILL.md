@@ -2,7 +2,7 @@
 name: pixel-gradients
 description: Create flat-colour, field-driven generative "pixel gradients" as code — tile mosaics, halftone dots, capsule bars, pinwheel shards and contour lines — plus seamless looping Canvas 2D animations and a gallery of examples. Use when asked for pixel gradients, pixel-art gradients, quantised/banded gradients, ordered or halftone-dot gradients, tiled mosaic or contour-line artwork, or procedural looping gradient backgrounds with no dependencies.
 metadata:
-  version: "1.0.0"
+  version: "1.1.0"
   display_name: Pixel Gradients
 ---
 
@@ -124,9 +124,9 @@ Pick the form first, then the palette, then compose the field. One form per canv
 |---|---|---|---|---|---|
 | `tiles` | 01 Indigo Dusk | `cols: 30` | `f → colour band`; full-bleed rounded tile per cell | `gap .04`, `radius .04`, `jitter .018` | 12s |
 | `halftone` | 02 Solar Bloom | `cols: 30` | `f → colour band` + dot radius `cell·(minR + (maxR−minR)·f^curve)` | `minRadius .015`, `maxRadius .74`, `radiusCurve .95`, `jitter .006`, `glints true`, `glintAlpha .55`, `glintSize .11` | 12s |
-| `bars` | 03 Orchard Rows | `cols: 26` | `f < cutoff` → empty; else `e = ((f−cutoff)/(1−cutoff))^curve` drives capsule width **and** height; colour band of `f`; odd rows offset by `stagger` | `cutoff .09`, `curve .9`, `minWidth .10`, `maxWidth .88`, `minHeight .20`, `maxHeight .64`, `stagger .5`, `jitter .015` | 8s |
-| `pinwheel` | 04 Rose Window | `cols: 18` | Four shards per cell; sample the field at four quadrant centroids, add `quadrantBias[q] · spin` (±1 per cell) and jitter; each shard takes its own colour band | `jitter .016`, `quadrantBias [.11, −.09, .12, −.1]` | 12s |
-| `contour` | 05 Low Tide | `res: 100` | Marching squares on `cols×res` lattice; `levels` thresholds clustered toward high field; contour level sets both **stroke colour** (via `q`) and **stroke weight** | `levels 24`, `power 1.45`, `minWidth 1.1`, `maxWidth 7.2`, `widthPower 3.0` | 24s |
+| `bars` | 03 Orchard Rows | `cols: 26` | `f < cutoff` → empty; else `e = ((f−cutoff)/(1−cutoff))^curve` drives capsule width **and** height; colour band of `f`; odd rows offset by `stagger` | `cutoff .09`, `curve .9`, `minWidth .10`, `maxWidth .90`, `minHeight .20`, `maxHeight .50`, `stagger .5`, `jitter .015` | 8s |
+| `pinwheel` | 04 Rose Window | `cols: 16` | Four shards per cell; sample the field at four quadrant centroids, add `quadrantBias[q] · spin` (±1 per cell) and jitter; each shard takes its own colour band | `jitter .016`, `quadrantBias [.11, −.09, .12, −.1]` | 12s |
+| `contour` | 05 Low Tide | `res: 80` | Marching squares on `cols×res` lattice; `levels` thresholds clustered toward high field; contour level sets both **stroke colour** (via `q`) and **stroke weight** | `levels 44`, `power 1.45`, `minWidth 1.1`, `maxWidth 7.2`, `widthPower 3.0` | 24s |
 
 Form notes:
 
