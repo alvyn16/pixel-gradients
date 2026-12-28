@@ -19,18 +19,24 @@ and verification/capture scripts.
 ```
 pixel-gradients/
 ├── SKILL.md                  ← you are here (agent instructions)
-├── README.md                 ← human guide, preview media, commands
+├── README.md                 ← human guide
+├── references/               ← performance, gallery and capture details
 ├── engine/pixel-gradients.js ← UMD engine (browser global + module.exports)
 ├── examples/
 │   ├── index.html            ← live gallery
 │   ├── gallery.css / gallery.js
-│   ├── examples.js           ← the five plates as configs
-│   ├── poster.png · preview.mp4 · preview.gif
+│   └── examples.js           ← the five plates as configs
 └── scripts/
-    ├── verify.mjs            ← 50+ browser assertions
+    ├── check.mjs             ← plain-Node field/seam checker
+    ├── verify.mjs            ← browser test suite (58 assertions)
     ├── capture.mjs           ← poster + seamless MP4 + GIF
-    └── lib/cdp.mjs           ← zero-dependency Chromium driver (Node 22+)
+    └── lib/
+        ├── cdp.mjs           ← zero-dependency Chromium driver (Node 22+)
+        └── config.mjs        ← JSON / CJS / ESM config loader
 ```
+
+Preview media (`poster.png`, `preview.mp4`, `preview.gif`, `preview-readme.gif`) lives in the repository-level
+`assets/` folder, outside the installed skill.
 
 ## Make one new piece
 
@@ -252,27 +258,16 @@ Top-level config: `form` (required: `tiles|halftone|bars|pinwheel|contour`), `ra
 
 **Shared-clock galleries:** mount instances with `autoplay: false, respectReducedMotion: false` and drive
 them yourself with `inst.setProgress((startAt + elapsed / loop) % 1)` on one rAF loop (30 fps is plenty).
-The shipped `examples/gallery.js` does this, caps DPR at 1.5 (1.25 for contour) and exposes
-`window.__pixelGallery` (`setTime(seconds, { live: true })` freezes a frame with live-looking chrome for
-capture; `?t=`, `?freeze=`, `?autoplay=0` URL params also exist).
+See [`references/gallery.md`](references/gallery.md) for the shipped gallery clock, DPR caps, capture hook
+and URL params.
 
 ## Performance budget
 
-Target budget: under ~16 ms per plate per frame at DPR 1.5 on an integrated GPU.
-
-- **Batch by colour band.** Tiles, bars, halftone dots and glints accumulate one compound path per band,
-  then fill once per colour. Never call `fill()` per cell.
-- **Halftone glints** cost roughly half the form's draw time; disable with `glints: false` for tiny
-  widgets or low-power targets.
-- **Pinwheel** draws a base `fillRect` (bottom shard) plus three triangles — no strokes, no seams.
-  Keep `cols` ≤ 18.
-- **Contour** is the heavy form: use `res: 80`, `levels: 44`, measured DPR cap 1.25 in galleries.
-  Square caps + miter joins seal segment ends far cheaper than round caps.
-- Cap `maxDpr` at 1.5 in multi-canvas pages; skip pills < 0.35 px in halftone.
-- Reference (headless Chromium, draw + 1×1 readback flush per frame): at 439 px canvases DPR 1 —
-  tiles 6.6 ms, halftone 8.6 ms (4.2 ms without glints), bars 3.3 ms, pinwheel 2.9 ms, contour 12.7 ms;
-  at 658 px DPR 2 (contour 548 px) — 5.4 / 10.6 (4.4) / 3.7 / 3.9 / 15.3 ms. Live gallery: ~54 fps rAF at
-  DPR 1, ~36 fps at DPR 2 (~30 fps median frame), clock locked to wall time.
+Target budget: under ~16 ms per plate per frame at DPR 1.5 on an integrated GPU. Batch one compound path per
+colour band (never `fill()` per cell); disable halftone `glints` on tiny or low-power targets; keep
+pinwheel `cols` ≤ 18; contours at `res: 80`, `levels: 44`, square caps + miter joins; cap `maxDpr` at 1.5
+in multi-canvas pages. Measurements and per-form timings are in
+[`references/performance.md`](references/performance.md).
 
 ## Workflow: add or adapt a plate
 
@@ -285,7 +280,7 @@ Target budget: under ~16 ms per plate per frame at DPR 1.5 on an integrated GPU.
 4. Preview six phases (`inst.setProgress(0 … 5/6)`) at DPR 1 and 2. Look for: a legible light-to-dark
    journey, no dead region > ~80%, crisp facets, no marks merging into mud at the dense end.
 5. Verify motion: half-loop frame must differ substantially; seam frames must match within redraw noise.
-6. Run `node scripts/verify.mjs` and regenerate previews with `node scripts/capture.mjs --poster ../../assets/poster.png --video ../../assets/preview.mp4 --gif ../../assets/preview.gif`.
+6. Run `node scripts/verify.mjs`; regenerate repo preview media per [`references/capture.md`](references/capture.md).
    (Verify asserts exactly five plates/forms; update those counts if you add plates.)
 7. Open `examples/index.html` at 1440, 900 and 390 px widths — no overflow, notes share a row at tablet.
 
@@ -315,12 +310,12 @@ Target budget: under ~16 ms per plate per frame at DPR 1.5 on an integrated GPU.
 ## Commands
 
 ```bash
-# from skills/pixel-gradients (needs Node 22+ and Chromium/Chrome; ffmpeg for media)
-node scripts/verify.mjs
-node scripts/capture.mjs --poster ../../assets/poster.png --video ../../assets/preview.mp4 --gif ../../assets/preview.gif
-# open examples/index.html in a browser, or serve statically:
-python3 -m http.server 8080   # → http://localhost:8080/examples/index.html
+# from skills/pixel-gradients (Node 22+; Chromium/Chrome for verify + capture; ffmpeg for media)
+node scripts/check.mjs <config.json>     # plain-Node field + seam check
+node scripts/verify.mjs                  # gallery browser assertions (58)
+node scripts/capture.mjs --config <config.json> --poster out.png --video out.mp4
 ```
 
-`CHROMIUM=/path/to/chrome` overrides browser discovery. `capture.mjs` options: `--width 1440
---video-width 720 --crf 32 --fps 24 --gif-fps 10 --gif-width 720 --loop 24 --poster-time 2.4 --keep-frames`.
+Open `examples/index.html` directly in a browser, or serve the skill folder statically. Gallery preview
+regeneration, all `capture.mjs` options, `CHROMIUM=` override and the `check.mjs` / `verify.mjs` details are
+in [`references/capture.md`](references/capture.md).

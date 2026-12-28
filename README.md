@@ -4,7 +4,7 @@
 
 [![Works with Claude Code, Codex & OpenCode](https://img.shields.io/badge/works%20with-Claude%20Code%20%7C%20Codex%20%7C%20OpenCode-18181b?style=flat-square)](#install)
 [![Zero runtime dependencies](https://img.shields.io/badge/runtime-zero%20dependencies-2f6f4f?style=flat-square)](#inside-the-skill)
-[![54/54 checks passing](https://img.shields.io/badge/checks-54%2F54%20passing-2f6f4f?style=flat-square)](#verification)
+[![58/58 checks passing](https://img.shields.io/badge/checks-58%2F58%20passing-2f6f4f?style=flat-square)](#verification)
 
 <p align="center">
   <a href="https://alvyn16.github.io/pixel-gradients/skills/pixel-gradients/examples/watch.html">
@@ -117,39 +117,44 @@ Just cloning and opening this repo in any of the three agents also works: `.agen
 skills/pixel-gradients/
 ├── SKILL.md                     what your agent loads: rules, field maths, recipes, QA
 ├── README.md                    human guide: API, gallery, verification, design notes
+├── references/                  performance timings, gallery details, capture command reference
 ├── engine/pixel-gradients.js    zero-dependency Canvas 2D engine (UMD)
 ├── examples/
 │   ├── index.html               live five-plate gallery (no build step)
 │   ├── watch.html               standalone looping MP4 player (GitHub Pages)
 │   ├── examples.js              the five plates as plain config objects
-│   ├── gallery.css / gallery.js layout, shared 30 fps clock, controls
-│   ├── poster.png               1440×1741 poster still
-│   ├── preview.mp4              720×870 · 24 fps · 24 s seamless loop
-│   ├── preview.gif              720×870 · 10 fps · 24 s loop
-│   └── preview-readme.gif       420×508 lightweight loop for this page
+│   └── gallery.css / gallery.js layout, shared 30 fps clock, controls
 └── scripts/
-    ├── verify.mjs               54-check headless Chromium suite
-    ├── capture.mjs              poster / MP4 / GIF capture
-    └── lib/cdp.mjs              tiny CDP driver (Node 22+ built-ins)
+    ├── check.mjs                plain-Node field/seam checker for any config
+    ├── verify.mjs               58-check headless Chromium suite
+    ├── capture.mjs              poster / MP4 / GIF capture (gallery or one config)
+    └── lib/
+        ├── cdp.mjs              tiny CDP driver (Node 22+ built-ins)
+        └── config.mjs           JSON / CommonJS / ESM config loader
+
+assets/                          preview media (outside the installed skill): poster.png,
+                                 preview.mp4, preview.gif, preview-readme.gif
 ```
 
 Read the full [skill guide](skills/pixel-gradients/README.md), the agent-facing [SKILL.md](skills/pixel-gradients/SKILL.md), or jump into the [live gallery source](skills/pixel-gradients/examples/index.html).
 
 ## Verification
 
-- **54/54 checks pass** in headless Chromium (`node skills/pixel-gradients/scripts/verify.mjs`): package/frontmatter, all five forms once each, distinct palettes with 6+ stops, live clock, pause/resume, per-plate seam checks, palette coverage, responsive 1440 / 900 / 390 layouts, reduced-motion override, engine defaults and zero console errors.
+- **58/58 checks pass** in headless Chromium (`node skills/pixel-gradients/scripts/verify.mjs`): package/frontmatter, all five forms once each, distinct palettes with 6+ stops, live clock, pause/resume, per-plate seam checks, palette coverage, responsive 1440 / 900 / 390 layouts, reduced-motion override, engine defaults and warnings, hi-DPI canvas sizing and zero console errors.
+- **Field checks without a browser:** `node skills/pixel-gradients/scripts/check.mjs <config>` reports median, range, clipping, band shares and the loop seam in plain Node.
 - **Seamless previews:** plate periods 12 / 12 / 8 / 12 / 24 s divide the 24 s capture loop, so the MP4 and GIF wrap like each live canvas does.
 - **Zero runtime dependencies:** no libraries, no web fonts, no network calls, no build step.
 
 Run it yourself from the repo root:
 
 ```bash
+node skills/pixel-gradients/scripts/check.mjs
 node skills/pixel-gradients/scripts/verify.mjs
 
 # Regenerate the poster and looping previews (needs ffmpeg)
 node skills/pixel-gradients/scripts/capture.mjs \
   --poster assets/poster.png \
-  --video skills/pixel-gradients/examples/preview.mp4 \
+  --video assets/preview.mp4 \
   --gif assets/preview.gif \
   --readme-gif assets/preview-readme.gif
 ```

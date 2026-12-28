@@ -40,22 +40,29 @@ keep the plates out of phase.
 pixel-gradients/
 ├── SKILL.md                     agent-facing instructions: rules, maths, recipes, QA
 ├── README.md                    this guide
+├── references/
+│   ├── performance.md           per-form timings and batching notes
+│   ├── gallery.md               gallery clock, DPR caps, capture hook, URL params
+│   └── capture.md               check / verify / capture command reference
 ├── engine/pixel-gradients.js    zero-dependency UMD engine (Canvas 2D)
 ├── examples/
 │   ├── index.html               live gallery (open directly, no build step)
 │   ├── watch.html               standalone looping MP4 player for GitHub Pages
 │   ├── gallery.css              editorial “field studies” layout, responsive 3 → 2 → 1 columns
 │   ├── gallery.js               shared 30 fps clock, pause/play, URL params, capture hooks
-│   ├── examples.js              the five plates as plain config objects
-│   ├── poster.png               1440×1741 poster still (~0.8 MB)
-│   ├── preview.mp4              720×870, 24 fps, 24 s seamless loop, H.264 (~0.94 MB)
-│   ├── preview.gif              720×870, 10 fps, 24 s seamless loop (~9.4 MB)
-│   └── preview-readme.gif       420×508, 8 fps, 24 s lightweight loop for the GitHub landing page (~3.0 MB)
+│   └── examples.js              the five plates as plain config objects
 └── scripts/
-    ├── verify.mjs               headless-Chromium test suite (structure, playback, seams, palette, responsive, reduced motion)
-    ├── capture.mjs              renders poster, MP4, GIF and README GIF from the live gallery
-    └── lib/cdp.mjs              tiny zero-dependency CDP driver (Node 22+ built-ins)
+    ├── check.mjs                plain-Node field/seam checker for any config (no browser)
+    ├── verify.mjs               headless-Chromium test suite (58 checks)
+    ├── capture.mjs              renders poster/MP4/GIF for the gallery or one standalone config
+    └── lib/
+        ├── cdp.mjs              tiny zero-dependency CDP driver (Node 22+ built-ins)
+        └── config.mjs           JSON / CommonJS / ESM config loader
 ```
+
+Preview media lives in the repository-level `assets/` folder, outside the installed skill:
+`poster.png` (1440×1741, ~0.8 MB), `preview.mp4` (720×870, 24 fps, 24 s H.264, ~0.94 MB), `preview.gif`
+(720×870, 10 fps, ~9.4 MB) and `preview-readme.gif` (420×508, 8 fps, ~3.0 MB).
 
 The canonical `skills/pixel-gradients/` folder is also linked at `.agents/skills/pixel-gradients`,
 `.claude/skills/pixel-gradients` and `.opencode/skills/pixel-gradients` in this repository, so Codex,
@@ -110,14 +117,20 @@ Open [`examples/index.html`](examples/index.html) in a browser. Features:
 
 ## Verification & capture
 
-Requires Node 22+ and a local Chromium/Chrome (`CHROMIUM=/path/to/chrome` overrides discovery); media capture
-also needs `ffmpeg`.
+Requires Node 22+ for `check.mjs` and a local Chromium/Chrome for `verify.mjs` / `capture.mjs`
+(`CHROMIUM=/path/to/chrome` overrides discovery); media capture also needs `ffmpeg`.
 
 ```bash
 # from skills/pixel-gradients
-node scripts/verify.mjs
+node scripts/check.mjs examples/examples.js    # field stats + loop seams, plain Node
+node scripts/verify.mjs                       # 58 browser assertions
 node scripts/capture.mjs --poster ../../assets/poster.png --video ../../assets/preview.mp4 --gif ../../assets/preview.gif --readme-gif ../../assets/preview-readme.gif
 ```
+
+To check or capture one new piece, pass a JSON/CJS/ESM config:
+`node scripts/check.mjs my-piece.json` and
+`node scripts/capture.mjs --config my-piece.json --poster out/piece.png --video out/piece.mp4 --width 720`.
+See [`references/capture.md`](references/capture.md) for every option.
 
 `verify.mjs` opens the real gallery in headless Chromium and checks, with no test framework:
 
@@ -135,6 +148,9 @@ node scripts/capture.mjs --poster ../../assets/poster.png --video ../../assets/p
 - **Reduced motion**: gallery starts paused under `prefers-reduced-motion: reduce`, Play overrides it and the
   clock runs; engine defaults pause under reduced motion but honour `respectReducedMotion: false`; invalid
   forms throw.
+- **Engine defaults & sizing**: documented sweet-spot defaults; console warnings for empty fields and
+  non-integer wave speeds; unstyled canvases stay stable at DPR 2 and sizing follows the content box under
+  borders, padding and transforms.
 
 `capture.mjs` steps the gallery at 24 fps over a 24 s master loop (576 frames), then encodes:
 
