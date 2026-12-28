@@ -150,7 +150,9 @@ Any single output can be captured alone by passing just that flag, e.g. `--poste
 ## Design notes
 
 - **Quantised, never smooth** — every fill is a flat palette stop; band edges are native Canvas
-  anti-aliasing. Batching cells into one compound path per colour band keeps five plates smooth in real time.
+  anti-aliasing. Halftone corner glints are the one translucent mark: a solid ramp colour at 0.55 alpha over
+  the background (`glintColor` overrides the colour, `glintAlpha: 1` makes it opaque). Batching cells into
+  one compound path per colour band keeps five plates smooth in real time.
 - **Seamless by maths** — `theta = 2π·phase`; orbited blobs close a full circle, pulses use integer
   harmonics, waves use integer speeds. 24 s is a common multiple of the plate periods (8, 12 and 24 s), so
   the MP4 and GIF wrap onto their first frame exactly like each live canvas wraps at its own loop.

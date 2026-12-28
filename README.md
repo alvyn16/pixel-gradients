@@ -70,7 +70,7 @@ Open a new session in your agent, then invoke it or just ask:
 
 ## What it does
 
-A **pixel gradient** is not a smooth blend. One scalar field — drifting blobs, travelling waves and static grain — is sampled on a fixed grid and written in flat palette marks. Every plate is quantised by construction, and every loop closes by construction because every motion term is periodic.
+A **pixel gradient** is not a smooth blend. One scalar field — drifting blobs, travelling waves and static grain — is sampled on a fixed grid and written in flat palette marks. Every plate is quantised by construction (halftone corner glints are the single translucent accent), and every loop closes by construction because every motion term is periodic.
 
 The skill teaches an agent the whole method: field maths, palette rules, five mark grammars, motion rules, performance budget, recipes, an avoid-list and QA. It also ships a zero-dependency Canvas 2D engine and five finished plates to learn from.
 

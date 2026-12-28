@@ -37,8 +37,10 @@ pixel-gradients/
 1. **One scalar field per plate.** Every mark comes from `field(u, v, phase) → [0, 1]`. No second noise
    source, no per-mark randomness beyond static `hash2` jitter.
 2. **Flat palette bands only.** Colour is looked up with `ramp[Math.floor(f * ramp.length)]`. Never call
-   `createLinearGradient`, `createRadialGradient`, `ctx.filter`, or blend colours. Native canvas
-   anti-aliasing is the only softness allowed.
+   `createLinearGradient`, `createRadialGradient`, `ctx.filter`, or blend colours. The one translucent
+   mark is the optional halftone corner glint: a solid ramp colour drawn at `glintAlpha` (default 0.55)
+   over the background — set `glintColor` or `glintAlpha: 1` for a strictly opaque plate. Native canvas
+   anti-aliasing is the only other softness allowed.
 3. **6–9 ramp steps, ordered low → high field.** Plus one flat `background`. The result must show at least
    five distinct palette colours with no single colour swallowing the frame (aim for ≤ 60% share; sparse
    bar/contour forms on paper legitimately sit near 75–80%).
@@ -95,7 +97,8 @@ Form notes:
 - **Tiles** — a pure colour study. Keep `gap` small (0.04) so the mosaic reads as one surface; a radius
   of 0.04 is almost square, larger radii feel like candy buttons.
 - **Halftone** — the diamond glints at lattice corners sit under the dots and peek through wherever the
-  field is sparse; they are the signature texture. `glints: false` is available for a cleaner, faster plate.
+  field is sparse; they are the signature texture and the one declared translucent mark (`glintAlpha`,
+  default 0.55). `glints: false` is available for a cleaner, faster, fully opaque plate.
 - **Bars** — set `cutoff` below the field's low floor and `bias` so a calm clearing opens (~20% of the
   frame). Asymmetric caps (thin pips vs fat bricks) are what make the rows feel typeset; keep
   `maxHeight ≤ 0.5` so rows separate, and `maxWidth ≥ 0.9` so the strongest cells nearly touch.
@@ -265,7 +268,8 @@ Target budget: under ~16 ms per plate per frame at DPR 1.5 on an integrated GPU.
 ## Avoid
 
 - Canvas/CSS gradient fills, `globalCompositeOperation` blends, blur filters, or alpha-stacking colours to
-  fake intermediate shades — quantise the palette instead.
+  fake intermediate shades — quantise the palette instead. Halftone corner glints are the single documented
+  alpha exception; do not add more.
 - `Math.random()` / `Date.now()` in draw code; non-integer wave `speed`; phase-driven noise (causes flicker
   and breaks the seam).
 - Per-cell `fill()` loops, round line caps on dense contours, or uncapped DPR across many canvases.

@@ -237,7 +237,8 @@
 
     fillBackground(ctx, inst);
 
-    /* Small diamonds live at lattice corners; dots cover them wherever the field is dense. */
+    /* Small diamonds live at lattice corners; dots cover them wherever the field is dense.
+       These glints are the engine's only translucent mark (solid ramp colour at glintAlpha). */
     if (p.glints !== false) {
       ctx.save();
       ctx.globalAlpha = num(p.glintAlpha, 0.55);
