@@ -67,7 +67,7 @@ uu, vv = u, v shifted by a two-loop periodic domain warp (amplitude `warp`)
 
 | Field key | Default | Role |
 |---|---|---|
-| `bias` | `0.5` | Centre of the value range. Use `0.45–0.50`. |
+| `bias` | `0.5` | Centre of the value range. Configs use `0.45–0.50`; additive blobs lift the resulting median to `0.45–0.69`. |
 | `contrast` | `1.0` | Multiplier on `s`. `0.49` (contour) … `1.05` (bloom). |
 | `warp` / `warpFreq` | `0.06` / `1` | Periodic domain warp that bends blobs into organic shapes. `0.06–0.09`. |
 | `grain` | `0.03` | Static value-noise amplitude. `0.02–0.04`; breaks band edges into stipple. |
@@ -136,9 +136,21 @@ A palette is `background` + `ramp` (ordered low field → high field).
 | **Heart** (pinwheel) | One `+` blob right of centre (amp ~0.92, rx 0.36, ry 0.42) and two `−` corner blobs; contrast only 0.72 so the field stays mid-range and the per-shard biases do the faceting. |
 | **Topography** (contour) | Contrast ≈ 0.49: `+` blob (amp ~1.0) and second `+` pool, one `−` valley (amp −0.42) to keep lines flowing; 3 travelling waves + 2 static high-frequency waves; grain 0.032. |
 
-Tuning loop: adjust `bias` so the median field sits near 0.45; adjust `contrast` so the field spans
-~0.2–1.0 without clipping more than ~0.2% of samples; then nudge individual blob `amp`s to balance colour
-area. Tune `bias` and `contrast` from plain field samples first; cell jitter is only the final sprinkle.
+Tuning loop: read the field, not a clipping target. Sample on a 60×60 grid over 8 phases (or run
+`node scripts/check.mjs <config>`), then tune `bias` and `contrast` from plain field samples before adding
+cell jitter.
+
+- **Median.** The shipped plates land at 0.45–0.69: Low Tide 0.45, Rose Window 0.53, Orchard Rows 0.60,
+  Solar Bloom 0.67, Indigo Dusk 0.69. Contour wants a lower median; tiles, halftone, bars and pinwheel let
+  positive blobs lift the middle above 0.5.
+- **Clipping is intentional on the saturation forms.** Low Tide clips only 0.1% of samples
+  (p05–p95 ≈ 0.25–0.85), keeping contours crossing the whole frame. Tiles, halftone, bars and pinwheel
+  deliberately clip 11–38% in total (Indigo Dusk 26%, Solar Bloom 36%, Orchard Rows 38%, Rose Window 11%)
+  to open flat colour at both ends of the ramp. Do not chase a 0.2% clipping cap on those forms.
+- **Judge balance by palette coverage.** Aim for ≥ 5 ramp bands each at ≥ 0.2% mean share and no colour
+  over 85%. If heavy clipping leaves fewer bands or one dominant colour, lower `contrast` or rebalance blob
+  `amp`s. Sparse bars/contours on paper legitimately let the ground colour cover most pixels.
+- **Seam.** Field samples at phase 0 and phase 1 must match; a visible jump means a non-integer wave speed.
 
 ## Motion rules
 
