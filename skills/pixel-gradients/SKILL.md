@@ -32,6 +32,42 @@ pixel-gradients/
     └── lib/cdp.mjs           ← zero-dependency Chromium driver (Node 22+)
 ```
 
+## Make one new piece
+
+Use this when creating a new gradient for a user's project. The later workflow is for adding plates to
+this skill's own gallery.
+
+1. **Copy the engine.** Copy `engine/pixel-gradients.js` into the user's project — one UMD file, no build
+   step. Load it with a plain `<script>` tag or `require()` it.
+2. **Size the canvas in CSS first.** Give the `<canvas>` a CSS width and height (or width +
+   `aspect-ratio`) before mounting; never rely on the backing store for layout:
+   ```html
+   <canvas id="art" role="img" aria-label="Blue halftone pixel gradient"
+     style="width:min(480px, 100%); aspect-ratio:1; display:block"></canvas>
+   ```
+3. **Write the config and mount it.** Pick one form, a 6–9 stop `ramp` + flat `background`, an `id`, and a
+   `field` built from the recipes below. Keep the config in a JSON or JS file so it can be checked and
+   captured outside the page:
+   ```html
+   <script src="pixel-gradients.js"></script>
+   <script>
+     const art = PixelGradients.mount(document.getElementById('art'), /* your config */);
+   </script>
+   ```
+4. **Check the field before judging pixels.** From the skill folder run
+   `node scripts/check.mjs /path/to/my-piece.json`. It reports median, p05/p95, min/max, clipping, field
+   band shares and the loop seam in plain Node (no browser). A FAIL for a broken seam or one colour over
+   85% must be fixed. Then inspect six phases with `art.setProgress(0)` … `setProgress(5/6)` at DPR 1 and 2.
+5. **Export a still or loop.** From the skill folder:
+   ```bash
+   node scripts/capture.mjs --config /path/to/my-piece.json \
+     --poster out/piece.png --video out/piece.mp4 --gif out/piece.gif \
+     --width 720 --height 720
+   ```
+   `--width`/`--height` are the CSS canvas size (height defaults to width); `--loop` defaults to the
+   config's `loop`; the encode defaults are 24 fps, CRF 32 and a seamless wrap. If the piece lives inside a
+   custom HTML page, screenshot or record that page in a browser instead.
+
 ## Non-negotiables
 
 1. **One scalar field per plate.** Every mark comes from `field(u, v, phase) → [0, 1]`. No second noise
